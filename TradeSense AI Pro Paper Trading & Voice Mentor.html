@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TradeSense AI — Pro Paper Trading & Voice Mentor</title>
+  <style>
+    :root {
+      --bg: #080d17;
+      --bg-soft: #0f172a;
+      --surface: rgba(17, 25, 42, 0.88);
+      --surface-solid: #11192a;
+      --surface-2: #18233a;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a78bfa;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sidebar-w: 210px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #12213d 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.45;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 13, 23, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 10px clamp(12px, 2.5vw, 24px);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: clamp(34px, 4vw, 40px);
+      height: clamp(34px, 4vw, 40px);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: clamp(14.5px, 2vw, 17px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .training-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 62vw;
+    }
+
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .metric-pill span.lbl {
+      font-size: 9.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-pill span.val {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.6vw, 14px);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn {
+      min-height: 38px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-buy {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-size: 14px;
+      min-height: 44px;
+      padding: 11px;
+    }
+
+    .btn-sell {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #fff;
+      font-size: 14px;
+      min-height: 44px;
+      padding: 11px;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    /* Main App Shell (Adapts for Laptop/Desktop Sidebar vs Mobile Bottom Bar) */
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Voice Mentor Strip */
+    .voice-dock {
+      margin: 12px clamp(12px, 2.5vw, 24px) 0;
+    }
+
+    .voice-card {
+      background: linear-gradient(135deg, rgba(17, 28, 49, 0.94), rgba(15, 23, 42, 0.94));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .voice-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .wave-box {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 28px;
+      padding: 0 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      flex-shrink: 0;
+    }
+
+    .wave-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--accent);
+      transition: height 0.08s ease;
+    }
+
+    .voice-subtitle {
+      font-size: clamp(12.5px, 1.5vw, 13.5px);
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    .voice-meta {
+      font-size: 10.5px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .voice-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Container & Views */
+    .container {
+      margin: 14px clamp(12px, 2.5vw, 24px) 0;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grid Layout */
+    .trade-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .trade-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(12px, 2vw, 18px);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: clamp(14px, 1.7vw, 15.5px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="url"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 38px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .card-header select,
+    .scenario-banner select {
+      width: auto;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    .scenario-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(167, 139, 250, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    /* Responsive Chart Canvas */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(235px, 42vh, 430px);
+      background: #070b14;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    canvas#marketCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .indicator-strip {
+      display: flex;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .indicator-strip span b {
+      color: var(--text);
+    }
+
+    /* Order Form */
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-group label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .preset-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .chip:hover, .chip.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Positions & Journal */
+    .pos-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .badge-long { background: var(--green-soft); color: var(--green); }
+    .badge-short { background: var(--red-soft); color: var(--red); }
+    .badge-grade-a { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+    .badge-grade-b { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+    .badge-grade-c { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244,63,94,0.35); }
+
+    /* Journal & Mistake Analyzer */
+    .journal-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .ai-critique-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    /* Streak, Badges & Leaderboard */
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .stat-box .k {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .stat-box .v {
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-top: 3px;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ach-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      opacity: 0.48;
+      transition: 0.2s ease;
+    }
+
+    .ach-badge.unlocked {
+      opacity: 1;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), var(--surface-2));
+    }
+
+    table.lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+
+    table.lb-table th, table.lb-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.lb-table th {
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+    }
+
+    table.lb-table tr.me-row {
+      background: rgba(56, 189, 248, 0.1);
+      font-weight: 700;
+    }
+
+    /* Academy */
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      min-height: 42px;
+      padding: 11px 13px;
+      margin-top: 8px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #a7f3d0;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fecdd3;
+    }
+
+    /* Navigation: Mobile Bottom Bar -> Laptop/Desktop Left Sidebar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(8, 13, 23, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 10px;
+      flex: 1;
+      max-width: 110px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Laptop & Widescreen Desktop Responsive Layout (>= 1024px) */
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 28px;
+        padding-left: var(--sidebar-w);
+      }
+
+      .topbar {
+        margin-left: calc(-1 * var(--sidebar-w));
+        padding-left: calc(var(--sidebar-w) + 24px);
+      }
+
+      .bottom-nav {
+        top: 63px;
+        bottom: 0;
+        right: auto;
+        width: var(--sidebar-w);
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 16px 12px;
+        border-top: none;
+        border-right: 1px solid var(--border);
+      }
+
+      .nav-btn {
+        flex: 0 0 auto;
+        max-width: none;
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 11px 13px;
+        font-size: 13.5px;
+      }
+    }
+
+    /* Small Phone Adjustments (<= 480px) */
+    @media (max-width: 480px) {
+      .wallet-bar {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .metric-pill {
+        flex: 1 1 auto;
+        padding: 5px 8px;
+      }
+
+      .voice-actions {
+        width: 100%;
+      }
+
+      .voice-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .scenario-banner select {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Modal for Voice Fallback */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-amber { color: var(--amber); }
+    .text-accent { color: var(--accent); }
+    .mono { font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogoBox">TS</div>
+        <div>
+          <div class="brand-title">
+            <span id="brandNameText">TradeSense AI</span>
+            <span class="training-pill">Training Mode</span>
+          </div>
+          <div class="brand-sub" id="brandSubText">AI Mentor: Aria • Zero Real Money Risk</div>
+        </div>
+      </div>
+
+      <div class="wallet-bar">
+        <div class="metric-pill">
+          <span class="lbl">Virtual Cash</span>
+          <span class="val" id="cashDisplay">₹1,00,000.00</span>
+        </div>
+        <div class="metric-pill">
+          <span class="lbl">Total Equity</span>
+          <span class="val" id="equityDisplay">₹1,00,000.00</span>
+        </div>
+        <div class="metric-pill">
+          <span class="lbl">Net P&L</span>
+          <span class="val" id="pnlDisplay">₹0.00</span>
+        </div>
+        <button class="btn btn-sm" onclick="resetAccount()" title="Reset Virtual Capital to ₹1,00,000">↺ Reset ₹1L</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- LIVE AI VOICE & AUDIO MENTOR BAR -->
+    <div class="voice-dock">
+      <div class="voice-card">
+        <div class="voice-left">
+          <div class="wave-box" id="waveBox"></div>
+          <div style="min-width:0;">
+            <div class="voice-meta" id="voiceStatusLabel">🎙️ AI VOICE MENTOR READY • TAP ENABLE AUDIO</div>
+            <div class="voice-subtitle" id="voiceSubtitleText">"Welcome! Pick any market scenario—even on Sundays—and practice disciplined risk management."</div>
+          </div>
+        </div>
+        <div class="voice-actions">
+          <button class="btn btn-primary btn-sm" id="permBtn" onclick="enableAudioAndMic()">🔓 Enable Mic & Speaker</button>
+          <button class="btn btn-sm" id="speakCmdBtn" onclick="startVoiceListening()">🎤 Speak Cmd</button>
+          <button class="btn btn-sm" id="ttsToggleBtn" onclick="toggleTTS()">🔊 Voice: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="container">
+
+      <!-- 1. TRADE & REPLAY SCENARIOS VIEW -->
+      <section id="view-trade" class="view-section active">
+        <div class="scenario-banner">
+          <div>
+            <strong class="text-accent">24/7 Replay Mode:</strong>
+            <span id="scenarioDescText">Live Simulated Session — Balanced intraday momentum for practice anytime.</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="scenarioSelect" onchange="loadScenario(this.value)">
+              <option value="normal">📈 Normal Market Session (24/7)</option>
+              <option value="budget">⚡ Budget Day High Volatility</option>
+              <option value="breakout">🚀 Bullish Breakout in BANKNIFTY</option>
+              <option value="crash">📉 Market Crash & Panic Sell-Off</option>
+              <option value="range">↔️ Sideways Trap (Choppy Market)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="trade-grid">
+          <!-- Chart & Market Engine -->
+          <div class="card">
+            <div class="card-header">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select id="symbolSelect" onchange="changeSymbol(this.value)">
+                  <option value="NIFTY">NIFTY 50</option>
+                  <option value="BANKNIFTY">BANKNIFTY</option>
+                  <option value="RELIANCE">RELIANCE</option>
+                  <option value="TCS">TCS</option>
+                  <option value="TATAMOTORS">TATAMOTORS</option>
+                </select>
+                <span class="mono" style="font-size:17px; font-weight:800;" id="livePriceText">₹24,250.00</span>
+                <span class="badge badge-long" id="priceChangeBadge">+0.00%</span>
+              </div>
+
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <button class="btn btn-sm" id="playPauseBtn" onclick="togglePlay()">⏸ Pause</button>
+                <button class="btn btn-sm" id="speedBtn" onclick="cycleSpeed()">1x</button>
+                <button class="btn btn-sm" onclick="stepCandle()">+1 Candle</button>
+              </div>
+            </div>
+
+            <div class="chart-wrap" id="chartWrap">
+              <canvas id="marketCanvas"></canvas>
+            </div>
+
+            <div class="indicator-strip">
+              <span>EMA 9: <b id="ema9Val">--</b></span>
+              <span>EMA 21: <b id="ema21Val">--</b></span>
+              <span>RSI (14): <b id="rsiVal">--</b></span>
+              <span>Support: <b id="supVal" class="text-green">--</b></span>
+              <span>Resistance: <b id="resVal" class="text-red">--</b></span>
+              <span>AI Signal: <b id="aiSignalVal" class="text-accent">NEUTRAL</b></span>
+            </div>
+          </div>
+
+          <!-- Order Ticket & Open Positions -->
+          <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚡ Simulated Order Ticket</div>
+                <span class="mono" style="font-size:12px; color:var(--muted);" id="riskPreviewText">Capital Risk: 0.0%</span>
+              </div>
+
+              <div class="preset-chips">
+                <button class="chip" onclick="setQty(1)">1 Qty</button>
+                <button class="chip" onclick="setQty(5)">5 Qty</button>
+                <button class="chip" onclick="setQty(10)">10 Qty</button>
+                <button class="chip" onclick="setQty(25)">25 Qty</button>
+                <button class="chip" onclick="setSafeQty()">🛡️ Auto 2% Risk Qty</button>
+              </div>
+
+              <div class="order-grid">
+                <div class="field-group">
+                  <label>Quantity</label>
+                  <input type="number" id="qtyInput" value="5" min="1" oninput="updateRiskPreview()" />
+                </div>
+                <div class="field-group">
+                  <label>Order Value (₹)</label>
+                  <input type="text" id="orderValInput" readonly value="₹1,21,250" />
+                </div>
+                <div class="field-group">
+                  <label>Stop-Loss (%)</label>
+                  <input type="number" id="slInput" value="1.0" step="0.2" min="0.2" max="20" oninput="updateRiskPreview()" />
+                </div>
+                <div class="field-group">
+                  <label>Take-Profit (%)</label>
+                  <input type="number" id="tpInput" value="2.0" step="0.2" min="0.2" max="50" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <button class="btn btn-buy" onclick="placeOrder('LONG')">▲ BUY / LONG</button>
+                <button class="btn btn-sell" onclick="placeOrder('SHORT')">▼ SELL / SHORT</button>
+              </div>
+            </div>
+
+            <!-- Open Positions -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📌 Open Positions (<span id="openCount">0</span>)</div>
+                <button class="btn btn-sm" onclick="closeAllPositions()">Close All</button>
+              </div>
+              <div id="openPositionsList">
+                <div style="font-size:13px; color:var(--muted);">No active positions. Place a simulated trade or say "Buy 5 Nifty".</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AI MISTAKE ANALYZER & TRADE JOURNAL VIEW -->
+      <section id="view-journal" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🧠 AI Mistake Analyzer & Trade Journal</div>
+              <div style="font-size:12px; color:var(--muted);">Every closed trade is automatically graded on risk sizing, stop-loss discipline, trend alignment, and overtrading.</div>
+            </div>
+            <button class="btn btn-sm" onclick="clearJournal()">Clear History</button>
+          </div>
+
+          <div id="journalList">
+            <div style="font-size:13.5px; color:var(--muted); padding:16px 0;">
+              No closed trades yet. Open and close a simulated trade in NIFTY or TATAMOTORS to get your AI Mistake Report!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. STREAK, BADGES & LEADERBOARD VIEW -->
+      <section id="view-rank" class="view-section">
+        <div class="stats-4">
+          <div class="stat-box">
+            <div class="k">Starting Capital</div>
+            <div class="v">₹1,00,000</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Win Rate (%)</div>
+            <div class="v text-accent" id="statWinRate">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Realized P&L (₹)</div>
+            <div class="v" id="statRealizedPnl">₹0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Current Win Streak</div>
+            <div class="v text-amber" id="statStreak">0 🔥</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header">
+            <div class="card-title">🏅 Skill & Discipline Badges</div>
+          </div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏆 Live Training Leaderboard (Virtual ₹1L Challenge)</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Trader</th>
+                  <th>Win Rate</th>
+                  <th>Discipline Grade</th>
+                  <th>Net P&L (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 20-LESSON TRADING ACADEMY VIEW -->
+      <section id="view-academy" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎓 Interactive Trading Academy (20 Lessons)</div>
+              <div style="font-size:12px; color:var(--muted);">Master price action, risk rules & psychology with AI voice narration.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-long" id="quizScoreBadge">Score: 0 / 20</span>
+              <select id="lessonSelect" onchange="selectLesson(Number(this.value))"></select>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+              <h3 id="lessonTitle" style="font-size:16px; color:var(--accent);">Lesson 1</h3>
+              <button class="btn btn-sm" onclick="narrateLesson()">🔊 Listen to Lesson</button>
+            </div>
+            <p id="lessonBody" style="font-size:14px; color:#e2e8f0; margin-bottom:14px;"></p>
+
+            <div style="border-top:1px solid var(--border); padding-top:12px;">
+              <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;" id="quizQuestion">Question:</div>
+              <div id="quizOptions"></div>
+              <div id="quizFeedback" style="margin-top:10px; font-size:13px; font-weight:600;"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:14px; gap:10px;">
+              <button class="btn btn-sm" onclick="prevLesson()">← Previous</button>
+              <button class="btn btn-primary btn-sm" onclick="nextLesson()">Next Lesson →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. WHITE-LABEL / CUSTOM BRANDING SETTINGS VIEW -->
+      <section id="view-brand" class="view-section">
+        <div class="card" style="max-width:680px; margin:0 auto;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎨 White-Label / Custom Branding Studio</div>
+              <div style="font-size:12px; color:var(--muted);">Launch this simulator under your own YouTube, Telegram, or Academy brand in 30 seconds.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="field-group">
+              <label>Custom App / Brand Name</label>
+              <input type="text" id="cfgAppName" placeholder="e.g., AlphaNifty Pro Academy" />
+            </div>
+
+            <div class="field-group">
+              <label>Logo Image URL (Optional — leave blank for auto initials)</label>
+              <input type="url" id="cfgLogoUrl" placeholder="https://example.com/your-logo.png" />
+            </div>
+
+            <div class="field-group">
+              <label>AI Voice Mentor Name</label>
+              <input type="text" id="cfgMentorName" placeholder="e.g., Coach Vikram / Aria" />
+            </div>
+
+            <div class="field-group">
+              <label>Your Leaderboard Display Name</label>
+              <input type="text" id="cfgTraderName" placeholder="e.g., You (Pro Learner)" />
+            </div>
+
+            <div class="field-group">
+              <label>Accent Theme Color</label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="chip" onclick="setAccentPreset('#38bdf8')">Sky Blue</button>
+                <button class="chip" onclick="setAccentPreset('#10b981')">Emerald Green</button>
+                <button class="chip" onclick="setAccentPreset('#f59e0b')">Gold Amber</button>
+                <button class="chip" onclick="setAccentPreset('#a78bfa')">Royal Purple</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:6px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="saveBranding()">💾 Save & Apply Brand</button>
+              <button class="btn" onclick="resetBranding()">Reset Default</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- HYBRID VOICE COMMAND FALLBACK MODAL -->
+  <div class="modal-backdrop" id="voiceModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:15px;">🎙️ Voice & Quick Command Studio</strong>
+        <button class="btn btn-sm" onclick="closeVoiceModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" id="voiceModalHint">
+        Tap your keyboard's mic icon to dictate or tap an instant voice command below:
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="manualVoiceInput" style="flex:1;" placeholder='e.g. "Buy 5 Nifty" or "Analyze market"' />
+        <button class="btn btn-primary btn-sm" onclick="runManualVoiceCmd()">Run</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="chip" onclick="execVoiceCommand('buy 5 nifty')">"Buy 5 Nifty"</button>
+        <button class="chip" onclick="execVoiceCommand('sell 5 nifty')">"Sell 5 Nifty"</button>
+        <button class="chip" onclick="execVoiceCommand('close all')">"Close all"</button>
+        <button class="chip" onclick="execVoiceCommand('analyze market')">"Analyze market"</button>
+        <button class="chip" onclick="execVoiceCommand('load budget day')">"Budget day scenario"</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPONSIVE NAVIGATION (BOTTOM BAR ON MOBILE/TABLET, SIDEBAR ON LAPTOP/DESKTOP) -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-trade" onclick="switchView('trade')">📈<span>Trade & Replay</span></button>
+    <button class="nav-btn" id="nav-journal" onclick="switchView('journal')">🧠<span>AI Journal</span></button>
+    <button class="nav-btn" id="nav-rank" onclick="switchView('rank')">🏆<span>Streak & Rank</span></button>
+    <button class="nav-btn" id="nav-academy" onclick="switchView('academy')">🎓<span>20 Lessons</span></button>
+    <button class="nav-btn" id="nav-brand" onclick="switchView('brand')">🎨<span>White-Label</span></button>
+  </nav>
+
+  <script>
+    // @ts-nocheck
+    /* =========================================================================
+       1. STATE, STORAGE & WHITE-LABEL BRANDING
+       ========================================================================= */
+    const STORAGE_KEY = 'tradesense_pro_v5';
+
+    const DEFAULT_BRAND = {
+      appName: 'TradeSense AI',
+      logoUrl: '',
+      mentorName: 'Aria',
+      traderName: 'You (Trainee)',
+      accent: '#38bdf8'
+    };
+
+    const SYMBOLS = {
+      NIFTY: { name: 'NIFTY 50', base: 24250, vol: 0.0022 },
+      BANKNIFTY: { name: 'BANKNIFTY', base: 51800, vol: 0.0030 },
+      RELIANCE: { name: 'RELIANCE', base: 1320, vol: 0.0026 },
+      TCS: { name: 'TCS', base: 4140, vol: 0.0020 },
+      TATAMOTORS: { name: 'TATAMOTORS', base: 815, vol: 0.0034 }
+    };
+
+    const SCENARIOS = {
+      normal: {
+        name: 'Normal Market Session (24/7)',
+        desc: 'Balanced intraday trend & pullback waves—ideal for practicing entries anytime.',
+        drift: 0.00015,
+        volMult: 1.0
+      },
+      budget: {
+        name: 'Budget Day High Volatility',
+        desc: 'Sharp two-way swings & news spikes. Keep position size small and respect Stop-Loss!',
+        drift: 0.0002,
+        volMult: 2.6
+      },
+      breakout: {
+        name: 'Bullish Breakout in BANKNIFTY',
+        desc: 'Strong institutional buying momentum above resistance. Great for trend-following.',
+        drift: 0.0014,
+        volMult: 1.35
+      },
+      crash: {
+        name: 'Market Crash & Panic Sell-Off',
+        desc: 'Heavy gap-down pressure & rapid red candles. Test your shorting & capital protection.',
+        drift: -0.0016,
+        volMult: 2.1
+      },
+      range: {
+        name: 'Sideways Trap (Choppy Market)',
+        desc: 'Fakeouts near highs and lows. Overtrading here destroys capital—wait for confirmation!',
+        drift: 0.0,
+        volMult: 0.75
+      }
+    };
+
+    let state = {
+      cash: 100000,
+      positions: [],
+      journal: [],
+      quizCompleted: {},
+      streak: 0,
+      bestStreak: 0,
+      brand: { ...DEFAULT_BRAND },
+      ttsEnabled: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, brand: { ...DEFAULT_BRAND, ...(parsed.brand || {}) } };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyBranding() {
+      const b = state.brand;
+      document.title = `${b.appName} — AI Paper Trading & Voice Mentor`;
+      document.getElementById('brandNameText').textContent = b.appName;
+      document.getElementById('brandSubText').textContent = `AI Mentor: ${b.mentorName} • Zero Real Money Risk`;
+      document.documentElement.style.setProperty('--accent', b.accent);
+
+      const logoBox = document.getElementById('brandLogoBox');
+      if (b.logoUrl && b.logoUrl.trim()) {
+        logoBox.innerHTML = `<img src="${b.logoUrl.trim()}" alt="Logo" onerror="this.parentElement.textContent='${b.appName.slice(0,2).toUpperCase()}'">`;
+      } else {
+        logoBox.textContent = b.appName.slice(0, 2).toUpperCase();
+      }
+
+      document.getElementById('cfgAppName').value = b.appName;
+      document.getElementById('cfgLogoUrl').value = b.logoUrl;
+      document.getElementById('cfgMentorName').value = b.mentorName;
+      document.getElementById('cfgTraderName').value = b.traderName;
+    }
+
+    /** @param {string} hex */
+    function setAccentPreset(hex = '#38bdf8') {
+      state.brand.accent = hex;
+      document.documentElement.style.setProperty('--accent', hex);
+    }
+
+    function saveBranding() {
+      state.brand.appName = document.getElementById('cfgAppName').value.trim() || 'TradeSense AI';
+      state.brand.logoUrl = document.getElementById('cfgLogoUrl').value.trim();
+      state.brand.mentorName = document.getElementById('cfgMentorName').value.trim() || 'Aria';
+      state.brand.traderName = document.getElementById('cfgTraderName').value.trim() || 'You (Trainee)';
+      saveState();
+      applyBranding();
+      renderLeaderboard();
+      speakAI(`Branding updated to ${state.brand.appName}. Ready to coach your students!`);
+    }
+
+    function resetBranding() {
+      state.brand = { ...DEFAULT_BRAND };
+      saveState();
+      applyBranding();
+      renderLeaderboard();
+    }
+
+    /* =========================================================================
+       2. PHONE MIC, SPEAKER & WEB AUDIO API ENGINE
+       ========================================================================= */
+    let audioCtx = null;
+    let micStream = null;
+    let analyser = null;
+    let recognition = null;
+    let isListening = false;
+
+    const waveBox = document.getElementById('waveBox');
+    const waveBars = [];
+    for (let i = 0; i < 18; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'wave-bar';
+      waveBox.appendChild(bar);
+      waveBars.push(bar);
+    }
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    /** @param {string} type */
+    function playChime(type = 'info') {
+      try {
+        initAudioContext();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'buy') {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+        } else if (type === 'sell') {
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(349.23, now + 0.08);
+        } else {
+          osc.frequency.setValueAtTime(587.33, now);
+        }
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.23);
+      } catch (e) {}
+    }
+
+    async function enableAudioAndMic() {
+      initAudioContext();
+      playChime('buy');
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance('');
+        window.speechSynthesis.speak(u);
+      }
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true }
+          });
+          const src = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          src.connect(analyser);
+          document.getElementById('permBtn').textContent = '✅ Mic & Audio Active';
+          document.getElementById('voiceStatusLabel').textContent = `🎙️ MIC & SPEAKER CONNECTED • ${state.brand.mentorName.toUpperCase()} ONLINE`;
+          speakAI(`${state.brand.mentorName} online. Microphone and speaker are active. Tap Speak Command anytime.`);
+        } else {
+          throw new Error('MediaDevices unavailable');
+        }
+      } catch (err) {
+        document.getElementById('permBtn').textContent = '🔊 Speaker Active';
+        document.getElementById('voiceStatusLabel').textContent = '🔊 SPEAKER ACTIVE • TAP SPEAK CMD FOR VOICE STUDIO';
+        speakAI('Speaker unlocked! Your browser restricted direct microphone access, so use the Voice Command Studio.');
+      }
+    }
+
+    function animateWaveform() {
+      requestAnimationFrame(animateWaveform);
+      if (analyser && isListening) {
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        waveBars.forEach((b, i) => {
+          const v = data[i % data.length] || 0;
+          b.style.height = Math.max(5, Math.min(24, (v / 255) * 24)) + 'px';
+        });
+      } else if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        waveBars.forEach((b, i) => {
+          const h = 6 + Math.abs(Math.sin(Date.now() / 110 + i)) * 16;
+          b.style.height = h.toFixed(1) + 'px';
+        });
+      } else {
+        waveBars.forEach((b) => { b.style.height = '5px'; });
+      }
+    }
+    animateWaveform();
+
+    function toggleTTS() {
+      state.ttsEnabled = !state.ttsEnabled;
+      document.getElementById('ttsToggleBtn').textContent = state.ttsEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+      if (!state.ttsEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      saveState();
+    }
+
+    /** @param {string} text */
+    function speakAI(text = '') {
+      document.getElementById('voiceSubtitleText').textContent = `"${text}"`;
+      if (!state.ttsEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-IN';
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function startVoiceListening() {
+      initAudioContext();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        openVoiceModal('Direct SpeechRecognition is blocked in this WebView. Use keyboard dictation or tap a preset below:');
+        return;
+      }
+
+      try {
+        recognition = new SR();
+        recognition.lang = 'en-IN';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById('speakCmdBtn').textContent = '🔴 Listening...';
+          document.getElementById('voiceStatusLabel').textContent = '🎤 LISTENING — SAY "BUY 5 NIFTY" OR "ANALYZE MARKET"';
+        };
+
+        /** @param {any} evt */
+        recognition.onresult = (evt) => {
+          const transcript = evt.results[0][0].transcript;
+          execVoiceCommand(transcript);
+        };
+
+        recognition.onerror = () => {
+          isListening = false;
+          document.getElementById('speakCmdBtn').textContent = '🎤 Speak Cmd';
+          openVoiceModal('WebView mic restricted—use keyboard voice typing or tap a quick command:');
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          document.getElementById('speakCmdBtn').textContent = '🎤 Speak Cmd';
+          document.getElementById('voiceStatusLabel').textContent = `🎙️ ${state.brand.mentorName.toUpperCase()} READY`;
+        };
+
+        recognition.start();
+      } catch (e) {
+        openVoiceModal('Use keyboard voice typing or tap a quick command:');
+      }
+    }
+
+    /** @param {string} hint */
+    function openVoiceModal(hint = '') {
+      if (hint) document.getElementById('voiceModalHint').textContent = hint;
+      document.getElementById('voiceModal').classList.add('open');
+      setTimeout(() => document.getElementById('manualVoiceInput').focus(), 80);
+    }
+
+    function closeVoiceModal() {
+      document.getElementById('voiceModal').classList.remove('open');
+    }
+
+    function runManualVoiceCmd() {
+      const val = document.getElementById('manualVoiceInput').value.trim();
+      if (!val) return;
+      document.getElementById('manualVoiceInput').value = '';
+      closeVoiceModal();
+      execVoiceCommand(val);
+    }
+
+    document.getElementById('manualVoiceInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runManualVoiceCmd();
+    });
+
+    /** @param {string} raw */
+    function execVoiceCommand(raw = '') {
+      const cmd = raw.toLowerCase().trim();
+      document.getElementById('voiceStatusLabel').textContent = `🗣️ YOU SAID: "${raw.toUpperCase()}"`;
+
+      for (const sym of Object.keys(SYMBOLS)) {
+        if (cmd.includes(sym.toLowerCase())) {
+          changeSymbol(sym);
+          document.getElementById('symbolSelect').value = sym;
+        }
+      }
+
+      const numMatch = cmd.match(/\b(\d+)\b/);
+      if (numMatch) {
+        document.getElementById('qtyInput').value = Math.max(1, parseInt(numMatch[1], 10));
+        updateRiskPreview();
+      }
+
+      if (cmd.includes('buy') || cmd.includes('long')) {
+        placeOrder('LONG');
+      } else if (cmd.includes('sell') || cmd.includes('short')) {
+        placeOrder('SHORT');
+      } else if (cmd.includes('close')) {
+        closeAllPositions();
+      } else if (cmd.includes('budget')) {
+        document.getElementById('scenarioSelect').value = 'budget';
+        loadScenario('budget');
+      } else if (cmd.includes('crash')) {
+        document.getElementById('scenarioSelect').value = 'crash';
+        loadScenario('crash');
+      } else if (cmd.includes('breakout')) {
+        document.getElementById('scenarioSelect').value = 'breakout';
+        loadScenario('breakout');
+      } else if (cmd.includes('analyze') || cmd.includes('market') || cmd.includes('signal')) {
+        const ind = computeIndicators();
+        speakAI(`${currentSymbol} is trading at ₹${getCurrentPrice().toFixed(2)}. RSI is ${ind.rsi.toFixed(0)} and trend bias is ${ind.signal}. Keep risk below 2 percent.`);
+      } else {
+        speakAI(`Heard "${raw}". Try saying Buy 5 Nifty, Sell 10 Tata Motors, Close all, or Analyze market.`);
+      }
+    }
+
+    /* =========================================================================
+       3. MARKET SIMULATION ENGINE & PRESET SCENARIOS (24/7 REPLAY)
+       ========================================================================= */
+    let currentSymbol = 'NIFTY';
+    let currentScenario = 'normal';
+    /** @type {Record<string, Array<{open:number, high:number, low:number, close:number}>>} */
+    let candlesBySymbol = {};
+    let isPlaying = true;
+    let speedMult = 1;
+    let tickTimer = null;
+
+    /** @param {string} sym */
+    function generateInitialCandles(sym = 'NIFTY') {
+      const base = SYMBOLS[sym].base;
+      const vol = SYMBOLS[sym].vol;
+      const list = [];
+      let price = base;
+      for (let i = 0; i < 65; i++) {
+        const change = (Math.random() - 0.49) * vol * price;
+        const open = price;
+        const close = Math.max(10, open + change);
+        const high = Math.max(open, close) + Math.random() * vol * price * 0.7;
+        const low = Math.min(open, close) - Math.random() * vol * price * 0.7;
+        list.push({ open, high, low, close });
+        price = close;
+      }
+      return list;
+    }
+
+    Object.keys(SYMBOLS).forEach(sym => {
+      candlesBySymbol[sym] = generateInitialCandles(sym);
+    });
+
+    /** @param {string} sym */
+    function getCurrentPrice(sym = currentSymbol) {
+      const arr = candlesBySymbol[sym];
+      return arr[arr.length - 1].close;
+    }
+
+    /** @param {string} key */
+    function loadScenario(key = 'normal') {
+      currentScenario = key;
+      const sc = SCENARIOS[key];
+      document.getElementById('scenarioDescText').textContent = sc.desc;
+
+      if (key === 'breakout') {
+        currentSymbol = 'BANKNIFTY';
+        document.getElementById('symbolSelect').value = 'BANKNIFTY';
+      }
+
+      const arr = candlesBySymbol[currentSymbol];
+      const baseVol = SYMBOLS[currentSymbol].vol * sc.volMult;
+      let price = arr[arr.length - 1].close;
+
+      for (let i = 0; i < 18; i++) {
+        const wave = key === 'range' ? Math.sin(i * 1.1) * baseVol * price : 0;
+        const shock = (Math.random() - 0.5) * 2 * baseVol * price + (sc.drift * price) + wave;
+        const open = price;
+        const close = Math.max(10, open + shock);
+        const high = Math.max(open, close) + Math.random() * baseVol * price * 0.6;
+        const low = Math.min(open, close) - Math.random() * baseVol * price * 0.6;
+        arr.push({ open, high, low, close });
+        if (arr.length > 85) arr.shift();
+        price = close;
+      }
+
+      updateMarketUI();
+      speakAI(`Loaded ${sc.name}. ${sc.desc}`);
+    }
+
+    /** @param {string} sym */
+    function changeSymbol(sym = 'NIFTY') {
+      currentSymbol = sym;
+      updateMarketUI();
+    }
+
+    function stepCandle() {
+      Object.keys(SYMBOLS).forEach(sym => {
+        const arr = candlesBySymbol[sym];
+        const last = arr[arr.length - 1];
+        const sc = SCENARIOS[currentScenario];
+        const vol = SYMBOLS[sym].vol * sc.volMult;
+        const wave = currentScenario === 'range' ? Math.sin(arr.length * 0.9) * vol * last.close : 0;
+        const delta = (Math.random() - 0.5) * 2 * vol * last.close + (sc.drift * last.close) + wave;
+        const open = last.close;
+        const close = Math.max(10, open + delta);
+        const high = Math.max(open, close) + Math.random() * vol * last.close * 0.65;
+        const low = Math.min(open, close) - Math.random() * vol * last.close * 0.65;
+        arr.push({ open, high, low, close });
+        if (arr.length > 85) arr.shift();
+      });
+
+      checkAutoSLTP();
+      updateMarketUI();
+    }
+
+    function startLoop() {
+      if (tickTimer) clearInterval(tickTimer);
+      tickTimer = setInterval(() => {
+        if (isPlaying) stepCandle();
+      }, Math.round(1300 / speedMult));
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('playPauseBtn').textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    }
+
+    function cycleSpeed() {
+      speedMult = speedMult === 1 ? 2 : speedMult === 2 ? 4 : 1;
+      document.getElementById('speedBtn').textContent = `${speedMult}x`;
+      startLoop();
+    }
+
+    /* =========================================================================
+       4. TECHNICAL INDICATORS & RESPONSIVE HIGH-DPI CANVAS CHART
+       ========================================================================= */
+    /**
+     * @param {number[]} values
+     * @param {number} period
+     */
+    function calcEMA(values = [0], period = 9) {
+      const k = 2 / (period + 1);
+      let ema = values[0];
+      const out = [ema];
+      for (let i = 1; i < values.length; i++) {
+        ema = values[i] * k + ema * (1 - k);
+        out.push(ema);
+      }
+      return out;
+    }
+
+    /** @param {string} sym */
+    function computeIndicators(sym = currentSymbol) {
+      const candles = candlesBySymbol[sym];
+      const closes = candles.map((/** @type {{close:number}} */ c) => c.close);
+      const ema9Arr = calcEMA(closes, 9);
+      const ema21Arr = calcEMA(closes, 21);
+      const ema9 = ema9Arr[ema9Arr.length - 1];
+      const ema21 = ema21Arr[ema21Arr.length - 1];
+
+      let gains = 0, losses = 0;
+      const start = Math.max(1, closes.length - 14);
+      for (let i = start; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff;
+        else losses -= diff;
+      }
+      const rs = losses === 0 ? 100 : gains / losses;
+      const rsi = 100 - 100 / (1 + rs);
+
+      const recent = candles.slice(-25);
+      const support = Math.min(...recent.map((/** @type {{low:number}} */ c) => c.low));
+      const resistance = Math.max(...recent.map((/** @type {{high:number}} */ c) => c.high));
+
+      let signal = 'NEUTRAL';
+      if (ema9 > ema21 && rsi < 70) signal = 'BULLISH';
+      else if (ema9 < ema21 && rsi > 30) signal = 'BEARISH';
+      else if (rsi >= 72) signal = 'OVERBOUGHT';
+      else if (rsi <= 28) signal = 'OVERSOLD';
+
+      return { ema9, ema21, ema9Arr, ema21Arr, rsi, support, resistance, signal };
+    }
+
+    function drawChart() {
+      const canvas = /** @type {HTMLCanvasElement|null} */ (document.getElementById('marketCanvas'));
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const candles = candlesBySymbol[currentSymbol];
+      const ind = computeIndicators(currentSymbol);
+
+      const minP = Math.min(...candles.map((/** @type {{low:number}} */ c) => c.low)) * 0.999;
+      const maxP = Math.max(...candles.map((/** @type {{high:number}} */ c) => c.high)) * 1.001;
+      const range = Math.max(0.01, maxP - minP);
+
+      const isNarrow = w < 420;
+      const padTop = 16, padBottom = 20, padLeft = 8, padRight = isNarrow ? 52 : 64;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+
+      /** @param {number} price */
+      const yOf = (price = 0) => padTop + ((maxP - price) / range) * plotH;
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.1)';
+      ctx.lineWidth = 1;
+      ctx.font = isNarrow ? '10px monospace' : '11px monospace';
+      ctx.fillStyle = '#64748b';
+      for (let i = 0; i <= 4; i++) {
+        const y = padTop + (plotH / 4) * i;
+        const p = maxP - (range / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
+        ctx.stroke();
+        ctx.fillText(p.toFixed(1), w - padRight + 5, y + 4);
+      }
+
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(16,185,129,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(padLeft, yOf(ind.support));
+      ctx.lineTo(w - padRight, yOf(ind.support));
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(244,63,94,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(padLeft, yOf(ind.resistance));
+      ctx.lineTo(w - padRight, yOf(ind.resistance));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const step = plotW / candles.length;
+      const bodyW = Math.max(2.5, step * 0.62);
+
+      candles.forEach((/** @type {{open:number, high:number, low:number, close:number}} */ c, /** @type {number} */ idx) => {
+        const x = padLeft + idx * step + step / 2;
+        const isUp = c.close >= c.open;
+        ctx.strokeStyle = isUp ? '#10b981' : '#f43f5e';
+        ctx.fillStyle = isUp ? '#10b981' : '#f43f5e';
+
+        ctx.beginPath();
+        ctx.moveTo(x, yOf(c.high));
+        ctx.lineTo(x, yOf(c.low));
+        ctx.stroke();
+
+        const y1 = yOf(Math.max(c.open, c.close));
+        const y2 = yOf(Math.min(c.open, c.close));
+        ctx.fillRect(x - bodyW / 2, y1, bodyW, Math.max(2, y2 - y1));
+      });
+
+      /**
+       * @param {number[]} arr
+       * @param {string} color
+       */
+      const drawLine = (arr = [], color = '#38bdf8') => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        arr.forEach((/** @type {number} */ val, /** @type {number} */ idx) => {
+          const x = padLeft + idx * step + step / 2;
+          const y = yOf(val);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      };
+      drawLine(ind.ema9Arr, '#38bdf8');
+      drawLine(ind.ema21Arr, '#f59e0b');
+
+      state.positions.filter(p => p.symbol === currentSymbol).forEach(pos => {
+        const py = yOf(pos.entryPrice);
+        ctx.strokeStyle = pos.side === 'LONG' ? '#10b981' : '#f43f5e';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, py);
+        ctx.lineTo(w - padRight, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+    }
+
+    /* =========================================================================
+       5. PAPER TRADING & AI MISTAKE ANALYZER ENGINE
+       ========================================================================= */
+    /** @param {number} num */
+    function formatINR(num = 0) {
+      const sign = num < 0 ? '-' : '';
+      return sign + '₹' + Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    /** @param {number} q */
+    function setQty(q = 1) {
+      document.getElementById('qtyInput').value = String(q);
+      updateRiskPreview();
+    }
+
+    function setSafeQty() {
+      const price = getCurrentPrice();
+      const slPct = Math.max(0.2, parseFloat(document.getElementById('slInput').value) || 1);
+      const maxRiskRupees = state.cash * 0.02;
+      const riskPerShare = price * (slPct / 100);
+      const safeQty = Math.max(1, Math.floor(maxRiskRupees / riskPerShare));
+      document.getElementById('qtyInput').value = String(safeQty);
+      updateRiskPreview();
+      speakAI(`Calculated safe 2 percent risk quantity: ${safeQty} units.`);
+    }
+
+    function updateRiskPreview() {
+      const price = getCurrentPrice();
+      const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
+      const slPct = Math.max(0.1, parseFloat(document.getElementById('slInput').value) || 1);
+      const val = price * qty;
+      const riskRs = val * (slPct / 100);
+      const riskPctOfCap = state.cash > 0 ? (riskRs / state.cash) * 100 : 100;
+
+      document.getElementById('orderValInput').value = formatINR(val);
+      const el = document.getElementById('riskPreviewText');
+      el.textContent = `Capital Risk: ${riskPctOfCap.toFixed(1)}% (${formatINR(riskRs)})`;
+      el.className = 'mono ' + (riskPctOfCap > 3 ? 'text-red' : 'text-green');
+    }
+
+    /** @param {string} side */
+    function placeOrder(side = 'LONG') {
+      const price = getCurrentPrice();
+      const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
+      const slPct = Math.max(0.2, parseFloat(document.getElementById('slInput').value) || 1.0);
+      const tpPct = Math.max(0.2, parseFloat(document.getElementById('tpInput').value) || 2.0);
+      const marginRequired = (price * qty) * 0.2;
+
+      if (marginRequired > state.cash) {
+        speakAI('Insufficient virtual margin for this quantity. Reduce quantity or click Auto 2 percent Risk Qty.');
+        return;
+      }
+
+      const ind = computeIndicators(currentSymbol);
+      const riskRupees = price * qty * (slPct / 100);
+      const capitalRiskPct = (riskRupees / state.cash) * 100;
+
+      const slPrice = side === 'LONG' ? price * (1 - slPct / 100) : price * (1 + slPct / 100);
+      const tpPrice = side === 'LONG' ? price * (1 + tpPct / 100) : price * (1 - tpPct / 100);
+
+      state.cash -= marginRequired;
+      const pos = {
+        id: Date.now() + Math.random(),
+        symbol: currentSymbol,
+        side,
+        qty,
+        entryPrice: price,
+        margin: marginRequired,
+        slPrice,
+        tpPrice,
+        slPct,
+        tpPct,
+        capitalRiskPct,
+        entrySignal: ind.signal,
+        entryRsi: ind.rsi,
+        nearSupport: Math.abs(price - ind.support) / price < 0.004,
+        nearResistance: Math.abs(price - ind.resistance) / price < 0.004,
+        scenario: SCENARIOS[currentScenario].name,
+        openedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.positions.push(pos);
+      saveState();
+      playChime(side === 'LONG' ? 'buy' : 'sell');
+      updateMarketUI();
+
+      if (capitalRiskPct > 5) {
+        speakAI(`${side} order placed in ${currentSymbol}, but warning: you are risking ${capitalRiskPct.toFixed(1)} percent of your capital on one trade! Keep risk under 2 percent.`);
+      } else {
+        speakAI(`${side} ${qty} ${currentSymbol} executed at ₹${price.toFixed(2)} with disciplined ${capitalRiskPct.toFixed(1)} percent risk.`);
+      }
+    }
+
+    /** @param {any} pos */
+    function calcUnrealizedPnl(pos = {}) {
+      const cur = getCurrentPrice(pos.symbol);
+      const diff = pos.side === 'LONG' ? (cur - pos.entryPrice) : (pos.entryPrice - cur);
+      return diff * pos.qty;
+    }
+
+    /**
+     * @param {number} id
+     * @param {string} reason
+     */
+    function closePosition(id = 0, reason = 'Manual Close') {
+      const idx = state.positions.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const pos = state.positions[idx];
+      const exitPrice = getCurrentPrice(pos.symbol);
+      const pnl = calcUnrealizedPnl(pos);
+
+      state.cash += pos.margin + pnl;
+      state.positions.splice(idx, 1);
+
+      if (pnl > 0) {
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+      } else {
+        state.streak = 0;
+      }
+
+      const report = analyzeTradeMistakes(pos, exitPrice, pnl, reason);
+      state.journal.unshift(report);
+      if (state.journal.length > 40) state.journal.pop();
+
+      saveState();
+      playChime(pnl >= 0 ? 'buy' : 'sell');
+      updateMarketUI();
+      renderJournal();
+      renderGamification();
+
+      speakAI(`Closed ${pos.symbol} with ${pnl >= 0 ? 'profit' : 'loss'} of ${formatINR(pnl)}. Grade ${report.grade}. ${report.headline}`);
+    }
+
+    function closeAllPositions() {
+      [...state.positions].forEach(p => closePosition(p.id, 'Close All'));
+    }
+
+    function checkAutoSLTP() {
+      [...state.positions].forEach(pos => {
+        const lastCandle = candlesBySymbol[pos.symbol][candlesBySymbol[pos.symbol].length - 1];
+        if (pos.side === 'LONG') {
+          if (lastCandle.low <= pos.slPrice) closePosition(pos.id, 'Stop-Loss Hit');
+          else if (lastCandle.high >= pos.tpPrice) closePosition(pos.id, 'Take-Profit Hit');
+        } else {
+          if (lastCandle.high >= pos.slPrice) closePosition(pos.id, 'Stop-Loss Hit');
+          else if (lastCandle.low <= pos.tpPrice) closePosition(pos.id, 'Take-Profit Hit');
+        }
+      });
+    }
+
+    /**
+     * @param {any} pos
+     * @param {number} exitPrice
+     * @param {number} pnl
+     * @param {string} reason
+     */
+    function analyzeTradeMistakes(pos = {}, exitPrice = 0, pnl = 0, reason = 'Manual Close') {
+      const notes = [];
+      let score = 85;
+
+      if (pos.capitalRiskPct > 5) {
+        score -= 30;
+        notes.push(`⚠️ Over-leveraged: You risked ${pos.capitalRiskPct.toFixed(1)}% of your capital on one trade—keep risk under 2%.`);
+      } else if (pos.capitalRiskPct <= 2.2) {
+        score += 10;
+        notes.push(`✅ Textbook Risk Sizing: Risked only ${pos.capitalRiskPct.toFixed(1)}% of capital.`);
+      }
+
+      if (pos.side === 'LONG' && pos.nearSupport) {
+        score += 8;
+        notes.push(`✅ Great Entry Location: Entered LONG right near key support.`);
+      } else if (pos.side === 'LONG' && pos.entryRsi > 70) {
+        score -= 20;
+        notes.push(`⚠️ Chasing Green Candles: Bought when RSI was overbought (${pos.entryRsi.toFixed(0)}). Wait for pullbacks.`);
+      } else if (pos.side === 'SHORT' && pos.entryRsi < 30) {
+        score -= 20;
+        notes.push(`⚠️ Panic Shorting: Shorted when RSI was already oversold (${pos.entryRsi.toFixed(0)}).`);
+      }
+
+      if ((pos.side === 'LONG' && pos.entrySignal === 'BEARISH') || (pos.side === 'SHORT' && pos.entrySignal === 'BULLISH')) {
+        score -= 15;
+        notes.push(`⚠️ Counter-Trend Trade: Traded ${pos.side} against the EMA 9/21 ${pos.entrySignal} trend.`);
+      }
+
+      if (pos.tpPct < pos.slPct) {
+        score -= 15;
+        notes.push(`⚠️ Poor Risk-to-Reward: Your Target (${pos.tpPct}%) was smaller than your Stop-Loss (${pos.slPct}%). Aim for at least 1:2.`);
+      }
+
+      if (reason === 'Manual Close' && pnl > 0 && pnl < (pos.entryPrice * pos.qty * (pos.tpPct / 100) * 0.35)) {
+        score -= 8;
+        notes.push(`💡 Cut Winner Early: You booked a tiny profit before letting your Take-Profit target play out.`);
+      }
+
+      score = Math.max(20, Math.min(100, score));
+      const grade = score >= 80 ? 'A' : score >= 60 ? 'B' : 'C';
+      const headline = notes[0] ? notes[0].replace(/^[^\w]+/, '') : 'Solid execution.';
+
+      return {
+        id: Date.now(),
+        symbol: pos.symbol,
+        side: pos.side,
+        qty: pos.qty,
+        entryPrice: pos.entryPrice,
+        exitPrice,
+        pnl,
+        reason,
+        grade,
+        score,
+        notes,
+        headline,
+        scenario: pos.scenario,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+    }
+
+    function clearJournal() {
+      state.journal = [];
+      saveState();
+      renderJournal();
+      renderGamification();
+    }
+
+    /* =========================================================================
+       6. UI RENDERERS
+       ========================================================================= */
+    function updateMarketUI() {
+      const candles = candlesBySymbol[currentSymbol];
+      const cur = candles[candles.length - 1].close;
+      const first = candles[0].open;
+      const pct = ((cur - first) / first) * 100;
+
+      document.getElementById('livePriceText').textContent = formatINR(cur);
+      const chBadge = document.getElementById('priceChangeBadge');
+      chBadge.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+      chBadge.className = 'badge ' + (pct >= 0 ? 'badge-long' : 'badge-short');
+
+      const ind = computeIndicators(currentSymbol);
+      document.getElementById('ema9Val').textContent = ind.ema9.toFixed(1);
+      document.getElementById('ema21Val').textContent = ind.ema21.toFixed(1);
+      document.getElementById('rsiVal').textContent = ind.rsi.toFixed(0);
+      document.getElementById('supVal').textContent = ind.support.toFixed(1);
+      document.getElementById('resVal').textContent = ind.resistance.toFixed(1);
+      document.getElementById('aiSignalVal').textContent = ind.signal;
+
+      let lockedMargin = 0;
+      let unrealized = 0;
+      state.positions.forEach(p => {
+        lockedMargin += p.margin;
+        unrealized += calcUnrealizedPnl(p);
+      });
+      const equity = state.cash + lockedMargin + unrealized;
+      const totalPnl = equity - 100000;
+
+      document.getElementById('cashDisplay').textContent = formatINR(state.cash);
+      document.getElementById('equityDisplay').textContent = formatINR(equity);
+      const pnlEl = document.getElementById('pnlDisplay');
+      pnlEl.textContent = `${totalPnl >= 0 ? '+' : ''}${formatINR(totalPnl)}`;
+      pnlEl.className = 'val ' + (totalPnl >= 0 ? 'text-green' : 'text-red');
+
+      updateRiskPreview();
+      renderOpenPositions();
+      drawChart();
+    }
+
+    function renderOpenPositions() {
+      document.getElementById('openCount').textContent = String(state.positions.length);
+      const box = document.getElementById('openPositionsList');
+      if (state.positions.length === 0) {
+        box.innerHTML = `<div style="font-size:13px; color:var(--muted);">No active positions. Place a simulated trade or say "Buy 5 Nifty".</div>`;
+        return;
+      }
+
+      box.innerHTML = state.positions.map(p => {
+        const pnl = calcUnrealizedPnl(p);
+        return `
+          <div class="pos-item">
+            <div>
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span class="badge ${p.side === 'LONG' ? 'badge-long' : 'badge-short'}">${p.side}</span>
+                <strong>${p.symbol}</strong>
+                <span class="mono" style="font-size:12px; color:var(--muted);">× ${p.qty} @ ₹${p.entryPrice.toFixed(2)}</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
+                SL: ₹${p.slPrice.toFixed(1)} • TP: ₹${p.tpPrice.toFixed(1)} • Risk: ${p.capitalRiskPct.toFixed(1)}%
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mono ${pnl >= 0 ? 'text-green' : 'text-red'}" style="font-weight:700;">
+                ${pnl >= 0 ? '+' : ''}${formatINR(pnl)}
+              </span>
+              <button class="btn btn-sm" onclick="closePosition(${p.id}, 'Manual Close')">Close</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderJournal() {
+      const box = document.getElementById('journalList');
+      if (state.journal.length === 0) {
+        box.innerHTML = `<div style="font-size:13.5px; color:var(--muted); padding:14px 0;">No closed trades yet. Close a simulated trade in NIFTY or TATAMOTORS to receive your AI Mistake Grade!</div>`;
+        return;
+      }
+
+      box.innerHTML = state.journal.map(j => {
+        const gradeClass = j.grade === 'A' ? 'badge-grade-a' : j.grade === 'B' ? 'badge-grade-b' : 'badge-grade-c';
+        return `
+          <div class="journal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="badge ${j.side === 'LONG' ? 'badge-long' : 'badge-short'}">${j.side}</span>
+                <strong>${j.symbol}</strong>
+                <span class="mono" style="font-size:12px; color:var(--muted);">Qty ${j.qty} | ₹${j.entryPrice.toFixed(1)} → ₹${j.exitPrice.toFixed(1)}</span>
+                <span class="badge ${gradeClass}">AI Grade: ${j.grade} (${j.score}/100)</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:11.5px; color:var(--muted);">${j.reason} • ${j.time}</span>
+                <strong class="mono ${j.pnl >= 0 ? 'text-green' : 'text-red'}">${j.pnl >= 0 ? '+' : ''}${formatINR(j.pnl)}</strong>
+              </div>
+            </div>
+            <div class="ai-critique-box">
+              <strong>${state.brand.mentorName}'s Analysis:</strong>
+              <ul style="margin-left:18px; margin-top:4px;">
+                ${j.notes.map((/** @type {string} */ n) => `<li>${n}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGamification() {
+      const totalTrades = state.journal.length;
+      const wins = state.journal.filter(j => j.pnl > 0).length;
+      const winRate = totalTrades > 0 ? (wins / totalTrades) * 100 : 0;
+      const realizedPnl = state.journal.reduce((acc, j) => acc + j.pnl, 0);
+      const gradeACount = state.journal.filter(j => j.grade === 'A').length;
+      const quizCount = Object.keys(state.quizCompleted).length;
+
+      document.getElementById('statWinRate').textContent = `${winRate.toFixed(1)}%`;
+      const rpEl = document.getElementById('statRealizedPnl');
+      rpEl.textContent = `${realizedPnl >= 0 ? '+' : ''}${formatINR(realizedPnl)}`;
+      rpEl.className = 'v ' + (realizedPnl >= 0 ? 'text-green' : 'text-red');
+      document.getElementById('statStreak').textContent = `${state.streak} 🔥`;
+
+      const badges = [
+        { title: '🛡️ Risk Manager', desc: 'Complete 3 trades with Grade A risk sizing (<2% risk).', unlocked: gradeACount >= 3 },
+        { title: '🎯 Disciplined Trader', desc: 'Achieve a 3-trade winning streak.', unlocked: state.bestStreak >= 3 },
+        { title: '📈 Market Explorer', desc: 'Complete 5 simulated trades across scenarios.', unlocked: totalTrades >= 5 },
+        { title: '🎓 Chart Scholar', desc: 'Pass at least 10 lessons in the Trading Academy.', unlocked: quizCount >= 10 }
+      ];
+
+      document.getElementById('badgesGrid').innerHTML = badges.map(b => `
+        <div class="ach-badge ${b.unlocked ? 'unlocked' : ''}">
+          <div style="font-weight:700; font-size:14px;">${b.title} ${b.unlocked ? '✅' : '🔒'}</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${b.desc}</div>
+        </div>
+      `).join('');
+
+      renderLeaderboard(winRate, realizedPnl, gradeACount, totalTrades);
+    }
+
+    function renderLeaderboard(winRate = 0, realizedPnl = 0, gradeACount = 0, totalTrades = 0) {
+      const avgGrade = totalTrades === 0 ? 'New' : (gradeACount / totalTrades >= 0.6 ? 'Grade A' : 'Grade B');
+      const rows = [
+        { name: 'Aarav Sharma (Price Action)', wr: '68.4%', grade: 'Grade A', pnl: 18450, me: false },
+        { name: 'Sneha Reddy (Risk Pro)', wr: '64.0%', grade: 'Grade A', pnl: 14200, me: false },
+        { name: state.brand.traderName, wr: `${winRate.toFixed(1)}%`, grade: avgGrade, pnl: realizedPnl, me: true },
+        { name: 'Rohan Verma (Intraday)', wr: '52.5%', grade: 'Grade B', pnl: 4900, me: false },
+        { name: 'Kabir Das (Momentum)', wr: '46.0%', grade: 'Grade C', pnl: -2150, me: false }
+      ].sort((a, b) => b.pnl - a.pnl);
+
+      document.getElementById('leaderboardBody').innerHTML = rows.map((r, idx) => `
+        <tr class="${r.me ? 'me-row' : ''}">
+          <td class="mono">#${idx + 1}</td>
+          <td>${r.name}</td>
+          <td class="mono">${r.wr}</td>
+          <td><span class="badge ${r.grade === 'Grade A' ? 'badge-grade-a' : 'badge-grade-b'}">${r.grade}</span></td>
+          <td class="mono ${r.pnl >= 0 ? 'text-green' : 'text-red'}">${r.pnl >= 0 ? '+' : ''}${formatINR(r.pnl)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =========================================================================
+       7. 20-LESSON TRADING ACADEMY
+       ========================================================================= */
+    const LESSONS = [
+      { t: '1. The 2% Capital Risk Rule', b: 'Never risk more than 2% of your ₹1,00,000 capital (₹2,000) on a single trade. Even 5 losses in a row will leave 90% of your account intact.', q: 'On a ₹1,00,000 account, what is the maximum safe risk per trade?', opts: ['₹2,000 (2%)', '₹20,000 (20%)', '₹50,000 (50%)'], a: 0 },
+      { t: '2. Reading Candlestick Bodies & Wicks', b: 'A long lower wick near support shows buyers rejected lower prices. A long upper wick near resistance signals selling pressure.', q: 'What does a long lower wick at support indicate?', opts: ['Strong buyer rejection of low prices', 'Guaranteed market crash', 'Zero volume'], a: 0 },
+      { t: '3. Support & Resistance Zones', b: 'Support is a price floor where demand absorbs selling. Resistance is a ceiling where supply caps rallies.', q: 'Where should a disciplined trader avoid buying?', opts: ['Right into heavy resistance', 'After a pullback to support', 'After a confirmed breakout retest'], a: 0 },
+      { t: '4. EMA 9 & EMA 21 Trend Filter', b: 'When EMA 9 stays above EMA 21, short-term momentum is bullish. Trading in the direction of the EMA trend improves win probability.', q: 'What signals a short-term bullish trend?', opts: ['EMA 9 crossing above EMA 21', 'EMA 9 falling below EMA 21', 'Price flat for 3 hours'], a: 0 },
+      { t: '5. RSI Overbought & Oversold Traps', b: 'RSI above 70 means price is stretched; buying late risks an immediate pullback. RSI below 30 warns against panic shorting.', q: 'Why is buying when RSI is 80 risky?', opts: ['Momentum is overextended and prone to pullback', 'RSI 80 means market is closed', 'Brokers ban RSI 80 trades'], a: 0 },
+      { t: '6. Risk-to-Reward Ratio (1:2 Minimum)', b: 'If your Stop-Loss is 1%, aim for at least a 2% Take-Profit. With a 1:2 ratio, you stay profitable even with a 40% win rate.', q: 'With a 1:2 Risk-to-Reward ratio, can you profit with a 45% win rate?', opts: ['Yes, winners are twice as big as losers', 'No, you need 90% accuracy', 'Only on Sundays'], a: 0 },
+      { t: '7. Why Stop-Loss Is Non-Negotiable', b: 'A Stop-Loss is your insurance policy against gap moves and Budget Day spikes. Never remove a Stop-Loss hoping a losing trade recovers.', q: 'What should you do when price hits your Stop-Loss?', opts: ['Accept the small planned loss calmly', 'Double your quantity to average down', 'Delete the Stop-Loss'], a: 0 },
+      { t: '8. Position Sizing Formula', b: 'Position Size = Allowed Risk (₹) ÷ Stop-Loss per share (₹). Use the Auto 2% Risk Qty button to size every trade mathematically.', q: 'If your Stop-Loss is wider, what happens to your safe quantity?', opts: ['Quantity must decrease', 'Quantity should double', 'Quantity stays identical'], a: 0 },
+      { t: '9. Avoiding Revenge Trading', b: 'After a loss, emotional traders jump into oversized trades to win money back fast—this is the #1 cause of blown accounts.', q: 'What is the best response after two consecutive losses?', opts: ['Pause, review your AI Journal, and reduce size', 'Risk 25% on the next trade', 'Trade every 10 seconds'], a: 0 },
+      { t: '10. Breakout vs. Fakeout', b: 'In sideways markets, price often pokes above resistance and reverses. Wait for a strong candle close before entering a breakout.', q: 'How do you reduce fakeout traps in a sideways market?', opts: ['Wait for candle close confirmation & smaller size', 'Buy every tiny tick up', 'Trade without Stop-Loss'], a: 0 },
+      { t: '11. Budget Day & News Volatility', b: 'Major events cause wide wicks that trigger tight stops. Reduce quantity by 50% and widen your Stop-Loss proportionally.', q: 'How should you adjust during high-volatility news events?', opts: ['Cut position size and widen stops', 'Use maximum leverage', 'Ignore risk management'], a: 0 },
+      { t: '12. Trend Pullback Entries', b: 'In an uptrend, the safest entry is when price pulls back toward the EMA 9 or EMA 21 rather than chasing vertical green candles.', q: 'Where is a high-probability entry in an uptrend?', opts: ['On a controlled pullback to EMA 9/21', 'At the extreme top of a spike', 'When EMA 9 crosses down'], a: 0 },
+      { t: '13. Cutting Losers vs. Letting Winners Run', b: 'Beginners take tiny profits early out of fear and hold big losers out of hope. Flip this habit to build equity.', q: 'Which habit builds long-term trading profitability?', opts: ['Small controlled losses and full target winners', 'Big losses and tiny scalps', 'Never using targets'], a: 0 },
+      { t: '14. Overtrading in Choppy Markets', b: 'Not every hour offers a clean setup. Sitting in cash during sideways chop protects both capital and mental focus.', q: 'What is a valid position when market direction is unclear?', opts: ['Staying in cash (no trade)', 'Randomly alternating Long and Short', 'Martingale doubling'], a: 0 },
+      { t: '15. Short Selling Basics', b: 'Shorting profits when price falls. In a Market Crash scenario, shorting rallies into EMA resistance offers clean downside setups.', q: 'When does a SHORT position make a profit?', opts: ['When price drops below your entry price', 'When price rises above resistance', 'When price stays flat'], a: 0 },
+      { t: '16. Journaling Every Trade', b: 'Reviewing your AI Mistake Analyzer grades reveals recurring habits like oversized lots or counter-trend entries.', q: 'Why is reviewing a trade journal essential?', opts: ['It exposes and fixes repeated behavioral mistakes', 'It predicts lottery numbers', 'It changes past prices'], a: 0 },
+      { t: '17. Margin vs. Actual Risk', b: 'Brokers offer 5x intraday margin, allowing a ₹1,00,000 account to control ₹5,00,000 of stock. Always calculate risk on total position value.', q: 'Should risk be calculated on margin blocked or full position value?', opts: ['Full position value × Stop-Loss %', 'Only on brokerage fees', 'Margin does not matter'], a: 0 },
+      { t: '18. Market Psychology & FOMO', b: 'Fear Of Missing Out (FOMO) makes traders buy after a huge move is already over. Another opportunity always arrives.', q: 'What emotion causes traders to chase late breakouts?', opts: ['FOMO (Fear Of Missing Out)', 'Patience', 'Discipline'], a: 0 },
+      { t: '19. Consistency Over Jackpots', b: 'Aiming for steady, rule-based execution beats chasing one lucky jackpot trade that encourages reckless habits.', q: 'What defines a professional trainee?', opts: ['Consistent adherence to risk & setup rules', 'One lucky all-in gamble', 'Ignoring Stop-Loss'], a: 0 },
+      { t: '20. Graduation Checklist', b: 'Before ever risking real money, maintain a Grade A journal average and positive net P&L across at least 20 simulated trades.', q: 'When is a learner ready to graduate from training mode?', opts: ['After consistent Grade A discipline over 20+ trades', 'After 1 lucky trade', 'Without ever learning Stop-Loss'], a: 0 }
+    ];
+
+    let currentLessonIdx = 0;
+
+    function initAcademy() {
+      const sel = document.getElementById('lessonSelect');
+      sel.innerHTML = LESSONS.map((l, idx) => `<option value="${idx}">${l.t}</option>`).join('');
+      selectLesson(0);
+    }
+
+    /** @param {number} idx */
+    function selectLesson(idx = 0) {
+      currentLessonIdx = idx;
+      document.getElementById('lessonSelect').value = String(idx);
+      const l = LESSONS[idx];
+      document.getElementById('lessonTitle').textContent = l.t;
+      document.getElementById('lessonBody').textContent = l.b;
+      document.getElementById('quizQuestion').textContent = 'Quick Check: ' + l.q;
+      document.getElementById('quizFeedback').textContent = '';
+
+      const optsBox = document.getElementById('quizOptions');
+      optsBox.innerHTML = '';
+      l.opts.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => answerQuiz(oIdx, btn));
+        optsBox.appendChild(btn);
+      });
+
+      document.getElementById('quizScoreBadge').textContent = `Score: ${Object.keys(state.quizCompleted).length} / ${LESSONS.length}`;
+    }
+
+    /**
+     * @param {number} oIdx
+     * @param {HTMLButtonElement} btn
+     */
+    function answerQuiz(oIdx = 0, btn) {
+      const l = LESSONS[currentLessonIdx];
+      const allBtns = /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll('#quizOptions .quiz-opt'));
+      allBtns.forEach(b => { b.disabled = true; });
+
+      if (oIdx === l.a) {
+        btn.classList.add('correct');
+        document.getElementById('quizFeedback').innerHTML = `<span class="text-green">✅ Correct! Great job mastering this concept.</span>`;
+        state.quizCompleted[currentLessonIdx] = true;
+        saveState();
+        playChime('buy');
+        renderGamification();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[l.a].classList.add('correct');
+        document.getElementById('quizFeedback').innerHTML = `<span class="text-red">❌ Not quite—review the highlighted answer above.</span>`;
+        playChime('sell');
+      }
+      document.getElementById('quizScoreBadge').textContent = `Score: ${Object.keys(state.quizCompleted).length} / ${LESSONS.length}`;
+    }
+
+    function narrateLesson() {
+      const l = LESSONS[currentLessonIdx];
+      speakAI(`${l.t}. ${l.b}`);
+    }
+
+    function prevLesson() {
+      selectLesson((currentLessonIdx - 1 + LESSONS.length) % LESSONS.length);
+    }
+
+    function nextLesson() {
+      selectLesson((currentLessonIdx + 1) % LESSONS.length);
+    }
+
+    /* =========================================================================
+       8. NAVIGATION & RESET
+       ========================================================================= */
+    /** @param {string} view */
+    function switchView(view = 'trade') {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(`view-${view}`).classList.add('active');
+      document.getElementById(`nav-${view}`).classList.add('active');
+      if (view === 'trade') setTimeout(drawChart, 30);
+    }
+
+    function resetAccount() {
+      state.cash = 100000;
+      state.positions = [];
+      state.streak = 0;
+      saveState();
+      updateMarketUI();
+      renderGamification();
+      speakAI('Virtual training balance reset to ₹1,00,000. Fresh start!');
+    }
+
+    /* =========================================================================
+       9. BOOTSTRAP & RESPONSIVE OBSERVER
+       ========================================================================= */
+    loadState();
+    applyBranding();
+    initAcademy();
+    renderJournal();
+    renderGamification();
+    updateMarketUI();
+    startLoop();
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => drawChart());
+      ro.observe(document.getElementById('chartWrap'));
+    }
+    window.addEventListener('resize', drawChart);
+  </script>
+</body>
+</html>
